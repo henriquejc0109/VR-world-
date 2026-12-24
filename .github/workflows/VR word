@@ -1,0 +1,23 @@
+name: VR WORD Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Verificar projeto Unity
+        run: |
+          echo "Projeto recebido"
+          find . -maxdepth 3 -type d
